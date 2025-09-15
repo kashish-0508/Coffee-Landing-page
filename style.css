@@ -698,8 +698,9 @@ nav a:hover{
 .location-map {
   position: relative;
   width: 100%;
-  padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
-  height: 0; /* Important for aspect ratio trick */
+  padding-bottom: 56.25%; /* Aspect ratio */
+  height: auto;           /* Allow dynamic height */
+  min-height: 300px;     /* Prevent collapsing */
 }
 
 .location-map iframe {
@@ -726,7 +727,13 @@ nav a:hover{
     align-items: center;
   }
   .location-map {
-    padding-bottom: 56.25%; /* Keep same aspect ratio for mobile */
+    padding-bottom: 56.25%; /* Aspect ratio */
+    min-height: 300px;      /* Ensure map doesn’t collapse */
+  }
+
+  .location-map iframe {
+    opacity: 1 !important;
+    min-height: 300px;      /* Same as container */
   }
 }
 
